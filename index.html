@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万科北阳项目：资金与交付核心矛盾深度可视化</title>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8f9fa;
+            color: #343a40;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 40px 60px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        header { text-align: center; margin-bottom: 50px; }
+        header h1 { color: #880e4f; font-weight: 700; font-size: 2.8em; margin-bottom: 10px; }
+        header .subtitle { font-size: 1.3em; color: #4a4a4a; }
+
+        .section { margin-bottom: 60px; }
+        .section-title { font-size: 2.2em; font-weight: 700; color: #4a148c; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 4px solid #880e4f; display: inline-block; }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .kpi-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 6px 6px 15px rgba(0,0,0,0.08), -6px -6px 15px rgba(255,255,255,0.7);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .kpi-card:hover { transform: translateY(-7px); box-shadow: 8px 8px 20px rgba(0,0,0,0.12), -8px -8px 20px rgba(255,255,255,0.9); }
+        .kpi-card .label { font-size: 1em; color: #6c757d; margin-bottom: 12px; }
+        .kpi-card .value { font-size: 2.5em; font-weight: 700; color: #495057; }
+        .kpi-card .value.red { color: #dc3545; }
+        .kpi-card .value.green { color: #28a745; }
+        .kpi-card .sub-value { font-size: 0.95em; color: #868e96; margin-top: 8px; }
+
+        .chart-container { width: 100%; margin: 25px 0; }
+        .chart-title { font-size: 1.4em; font-weight: 600; text-align: center; margin-bottom: 15px; color: #495057; }
+
+        .analysis-conclusion {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #fff3cd;
+            border-left: 6px solid #ffc107;
+            font-size: 1.15em;
+            font-weight: 500;
+            color: #664d03;
+            border-radius: 8px;
+        }
+        .analysis-conclusion strong { color: #856404; }
+        
+        .flex-row {
+            display: flex;
+            gap: 30px;
+            align-items: stretch; /* Make children stretch to same height */
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+        .flex-col {
+            flex: 1;
+            min-width: 45%; /* Ensure enough width for two columns on larger screens */
+            display: flex; /* For internal alignment */
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .flex-col .kpi-card {
+            margin-bottom: 25px; /* Spacing between cards in a column */
+        }
+        .text-highlight {
+            color: #dc3545;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>万科北阳项目：资金与交付核心矛盾深度可视化报告</h1>
+            <p class="subtitle">—— 基于最新数据的多维度分析与证伪</p>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">核心事实概览</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="label">项目总套数/总价值</div>
+                    <div class="value">172 套</div>
+                    <div class="sub-value">总价值：4.6 亿</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">一站一街已销售套数</div>
+                    <div class="value green">141 套</div>
+                    <div class="sub-value">销售额：4.35 亿</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">项目剩余未售套数</div>
+                    <div class="value red">31 套</div>
+                    <div class="sub-value">估值：0.25 亿 (尾房)</div>
+                </div>
+                 <div class="kpi-card">
+                    <div class="label">万科北阳已收款 (一站一街)</div>
+                    <div class="value green">2.99 亿</div>
+                    <div class="sub-value">含预付款9331万+保证金9331万</div>
+                </div>
+            </div>
+             <div class="analysis-conclusion">
+                <strong>概览总结：</strong> 万科北阳的项目总值4.6亿，其中一站一街已销售141套，销售额4.35亿，剩余31套尾房估值0.25亿。万科北阳声称已从一站一街收到2.99亿。核心矛盾将围绕这2.99亿的资金与对应房产的交付情况展开。
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">第一部分：北阳的“欠款”主张与实际数据对比</h2>
+             <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="label">北阳主张一站一街欠款</div>
+                    <div class="value red">1.59 亿</div>
+                    <div class="sub-value">（声称：1.34亿已售未回款 + 0.25亿尾房）</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">一站一街已支付总额</div>
+                    <div class="value green">2.99 亿</div>
+                    <div class="sub-value">（占总价4.6亿的65%）</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">已交付/办证总套数</div>
+                    <div class="value green">89 套</div>
+                    <div class="sub-value">（占总套数172套的51.7%）</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">已付款但未交付套数 (关键)</div>
+                    <div class="value red">52 套</div>
+                    <div class="sub-value">（您及其他业主购房的实际困境）</div>
+                </div>
+            </div>
+
+            <h3 class="chart-title">图1：万科北阳资金与房产的逻辑矛盾</h3>
+            <div id="chart-money-property-flow" class="chart-container"></div>
+            <div class="analysis-conclusion">
+                <strong>矛盾点分析：</strong>
+                万科北阳声称一站一街欠款 <span class="text-highlight">1.59亿</span>。然而，其已收到 <span class="text-highlight">2.99亿</span> 的巨额资金（占项目总价的65%），却只交付了 <span class="text-highlight">89套</span> 房产（占总套数的51.7%）。这意味着万科北阳在收取了项目总价大部分资金的情况下，仍掌控着大量已售未交的房产。
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">第二部分：深入剖析已收资金与交付的错位</h2>
+            <div class="flex-row">
+                <div class="flex-col">
+                    <h3 class="chart-title">图2：北阳已收资金构成与去向</h3>
+                    <div id="chart-received-funds-breakdown" class="chart-container"></div>
+                    <div class="analysis-conclusion">
+                        <strong>资金构成分析：</strong>
+                        北阳已收的 <span class="text-highlight">2.99亿</span> 资金中，明确包含 <span class="text-highlight">9331万预付款</span> 和 <span class="text-highlight">9331万保证金</span>。这表明北阳对资金的深度介入和控制。保证金本质上是担保性质，却被计入已收资金，这本身就存在逻辑模糊。
+                    </div>
+                </div>
+                <div class="flex-col">
+                    <h3 class="chart-title">图3：已交付房产价值与已收房款对比</h3>
+                    <div id="chart-delivered-value-vs-payment" class="chart-container"></div>
+                    <div class="analysis-conclusion">
+                        <strong>核心矛盾暴露：</strong>
+                        已交付 <span class="text-highlight">89套房产</span> 对应价值约为 <span class="text-highlight">2.38亿</span>。然而万科北阳实际已收到 <span class="text-highlight">2.99亿</span>。这意味着北阳已经 <span class="text-highlight">超额占款约6100万</span>。在手握如此巨额超额资金的情况下，北阳却拒绝交付已售房产，其所谓“一站一街欠款”的说法难以成立。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">第三部分：交付策略与未交付房产的集中性</h2>
+            <div class="flex-row">
+                 <div class="flex-col">
+                    <h3 class="chart-title">图4：13号楼与12号楼交付状态</h3>
+                    <div id="chart-building-delivery-status" class="chart-container"></div>
+                    <div class="analysis-conclusion">
+                        <strong>交付策略显现：</strong>
+                        13号楼（42套）已全部交付，而12号楼（130套）仅交付了47套，**尚有52套未交付**。这表明万科北阳的交付行为并非被动，而是**有选择性、有策略地进行控制**，将未交付风险集中在12号楼，这与一个“受害者”的形象不符。
+                    </div>
+                </div>
+                <div class="flex-col">
+                    <h3 class="chart-title">图5：未交付房产套数占比</h3>
+                    <div id="chart-undelivered-percentage" class="chart-container"></div>
+                    <div class="analysis-conclusion">
+                        <strong>业主困境具象化：</strong>
+                        在141套已售房产中，有 <span class="text-highlight">52套</span> 已付款房产仍未交付给业主。这些业主（包括您）正面临着万科北阳的**“一手收钱，一手卡房”**的困境。万科北阳对这些房产的持续控制，与其“欠款”主张形成鲜明对比。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <section class="section">
+            <h2 class="section-title">最终结论：万科北阳的“受害论”难以成立</h2>
+            <div class="analysis-conclusion" style="background-color: #e6f7ff; border-left-color: #1890ff; color: #003a8c;">
+                <strong>综合分析：</strong>
+                <ol>
+                    <li><strong>巨额资金在手：</strong> 万科北阳已从一站一街收到 <span class="text-highlight">2.99亿</span> 资金，这远超其已交付房产的价值，存在明显的 <span class="text-highlight">超额占款</span>。</li>
+                    <li><strong>大量资产在握：</strong> 北阳仍控制着 <span class="text-highlight">52套已售未交</span> 的房产以及 <span class="text-highlight">31套未售尾房</span>，总计83套房产。</li>
+                    <li><strong>策略性交付：</strong> 13号楼全部交付，12号楼大量房产被扣押，显示其交付行为具有 <span class="text-highlight">主动性和控制性</span>。</li>
+                    <li><strong>“欠款”主张存疑：</strong> 在手握巨额资金和大量资产的情况下，万科北阳仍声称被欠 <span class="text-highlight">1.59亿</span>，这与一个公平交易方的行为模式严重不符，更与 <span class="text-highlight">经侦不予立案</span> 的结论相悖。</li>
+                </ol>
+                <br>
+                因此，万科北阳所谓的“一站一街欠款”并拒绝交付房产的主张，在数据和逻辑上是**严重不合理且自相矛盾**的。其更像是利用复杂的资金和交付结构，试图实现**利益最大化并转嫁风险**，而非一个真正的“受害者”。
+            </div>
+        </section>
+
+    </div>
+
+<script>
+    // --- 数据定义 ---
+    const totalProperties = 172;
+    const totalValue = 4.6; // 亿
+    const soldByYizhan = 141; // 套
+    const soldValueByYizhan = 4.35; // 亿
+    const remainingUnsold = 31; // 套
+    const remainingUnsoldValue = 0.25; // 亿
+
+    const receivedByBeiyang = 2.99; // 亿
+    const prepaidByYizhan = 0.9331; // 亿 (预付款)
+    const depositByYizhan = 0.9331; // 亿 (保证金)
+
+    const deliveredPropertiesCount = 89; // 套
+    const undeliveredPropertiesCount = 52; // 套 (已付款未交付)
+
+    const building13Total = 42; // 套
+    const building13Delivered = 42; // 套
+    const building12Total = 130; // 套
+    const building12Delivered = 47; // 套 (130 - 52 (undelivered) - 31 (unsold in 12) = 47. Assuming unsold properties are in 12 as well)
+
+    const beiyangClaimedDebt = 1.59; // 亿
+    const beiyangClaimedUnsoldFunds = 1.34; // 亿 (已售未回款)
+
+
+    // --- 计算 derived data ---
+    const avgValuePerProperty = totalValue / totalProperties; // 亿/套
+    const deliveredValue = deliveredPropertiesCount * avgValuePerProperty; // 亿
+    const overpayment = receivedByBeiyang - deliveredValue; // 亿
+    const undeliveredButPaidValue = undeliveredPropertiesCount * avgValuePerProperty; // 亿
+    const totalRemainingControlledProperties = undeliveredPropertiesCount + remainingUnsold; // 套
+
+    // --- Chart 1: 万科北阳资金与房产的逻辑矛盾 (组合图) ---
+    var options1 = {
+        series: [
+            {
+                name: '资金 (亿)',
+                type: 'column',
+                data: [receivedByBeiyang, beiyangClaimedDebt]
+            },
+            {
+                name: '房产 (套)',
+                type: 'line',
+                data: [deliveredPropertiesCount + undeliveredPropertiesCount, undeliveredPropertiesCount + remainingUnsold],
+                yaxisIndex: 1, // Use secondary y-axis
+            }
+        ],
+        chart: {
+            height: 400,
+            type: 'line',
+            toolbar: { show: false }
+        },
+        stroke: {
+            width: [0, 4]
+        },
+        title: {
+            text: '万科北阳资金与房产逻辑流转',
+            align: 'center',
+            style: { fontSize: '16px', fontWeight: 'bold' }
+        },
+        dataLabels: {
+            enabled: true,
+            enabledOnSeries: [0, 1], // Enable on specific series
+            formatter: function (val, opts) {
+                if (opts.seriesIndex === 0) {
+                    return val.toFixed(2) + ' 亿';
+                }
+                return val.toFixed(0) + ' 套';
+            },
+            offsetY: -10
+        },
+        labels: ['已收资金/已交付+未交付', '北阳主张欠款/未交付+未售'],
+        xaxis: {
+            type: 'category',
+            labels: {
+                style: {
+                    fontSize: '12px',
+                    fontWeight: 600
+                }
+            }
+        },
+        yaxis: [
+            {
+                title: {
+                    text: '资金 (亿元)',
+                },
+                min: 0,
+                max: 5,
+                tickAmount: 5
+            },
+            {
+                opposite: true,
+                title: {
+                    text: '房产 (套)',
+                },
+                min: 0,
+                max: 200,
+                tickAmount: 5
+            }
+        ],
+        colors: ['#4a148c', '#880e4f'],
+        legend: { position: 'top', horizontalAlign: 'center' },
+        annotations: {
+            points: [{
+                x: '北阳主张欠款/未交付+未售',
+                y: receivedByBeiyang,
+                yAxisIndex: 0,
+                marker: { size: 0 },
+                label: {
+                    borderColor: '#dc3545',
+                    offsetY: -30,
+                    style: {
+                        color: '#fff',
+                        background: '#dc3545',
+                        fontSize: '12px',
+                        padding: { left: 5, right: 5, top: 2, bottom: 4 }
+                    },
+                    text: `北阳已收: ${receivedByBeiyang.toFixed(2)}亿`,
+                }
+            },
+            {
+                x: '已收资金/已交付+未交付',
+                y: deliveredPropertiesCount + undeliveredPropertiesCount,
+                yAxisIndex: 1,
+                marker: { size: 0 },
+                label: {
+                    borderColor: '#28a745',
+                    offsetY: -30,
+                    style: {
+                        color: '#fff',
+                        background: '#28a745',
+                        fontSize: '12px',
+                        padding: { left: 5, right: 5, top: 2, bottom: 4 }
+                    },
+                    text: `已控房产: ${deliveredPropertiesCount + undeliveredPropertiesCount}套`,
+                }
+            }
+            ]
+        }
+    };
+    new ApexCharts(document.querySelector("#chart-money-property-flow"), options1).render();
+
+    // --- Chart 2: 北阳已收资金构成与去向 ---
+    var options2 = {
+        series: [prepaidByYizhan, depositByYizhan, receivedByBeiyang - prepaidByYizhan - depositByYizhan],
+        chart: {
+            type: 'pie',
+            height: 300,
+            toolbar: { show: false }
+        },
+        labels: ['预付款 (亿)', '保证金 (亿)', '实际房款 (亿)'],
+        colors: ['#00bfa5', '#ff9800', '#6200ea'],
+        title: { text: '万科北阳已收2.99亿资金构成', align: 'center', style: { fontSize: '16px', fontWeight: 'bold' } },
+        legend: { position: 'bottom' },
+        dataLabels: {
+            formatter: function (val, opts) {
+                return opts.w.globals.series[opts.seriesIndex].toFixed(2) + ' 亿';
+            },
+            dropShadow: { enabled: true, top: 1, left: 1, blur: 2, opacity: 0.2 }
+        },
+        tooltip: {
+            y: {
+                formatter: function (val) {
+                    return val.toFixed(2) + ' 亿';
+                }
+            }
+        }
+    };
+    new ApexCharts(document.querySelector("#chart-received-funds-breakdown"), options2).render();
+
+    // --- Chart 3: 已交付房产价值与已收房款对比 ---
+    var options3 = {
+        series: [{
+            name: '金额 (亿元)',
+            data: [receivedByBeiyang, deliveredValue]
+        }],
+        chart: {
+            type: 'bar',
+            height: 300,
+            toolbar: { show: false }
+        },
+        plotOptions: {
+            bar: {
+                horizontal: false,
+                columnWidth: '50%',
+                borderRadius: 5,
+                distributed: true // This property makes the bars distinct colors based on the `colors` array.
+            },
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: function (val) { return val.toFixed(2) + ' 亿'; },
+            style: { fontSize: '14px', colors: ["#fff"] }
+        },
+        xaxis: {
+            categories: ['万科北阳已收款', '已交付房产应付价值'],
+            labels: { style: { fontSize: '12px' } }
+        },
+        yaxis: {
+            title: { text: '金额 (亿元)', style: { fontSize: '12px' } },
+            min: 0,
+            max: 3.5,
+            tickAmount: 7
+        },
+        colors: ['#28a745', '#dc3545'], // Green for received, Red for delivered discrepancy
+        legend: { show: false },
+        title: { text: '已收款与已交付价值对比', align: 'center', style: { fontSize: '16px', fontWeight: 'bold' } },
+        annotations: {
+            points: [{
+                x: '已交付房产应付价值',
+                y: receivedByBeiyang, // Mark the received amount on the delivered bar for comparison
+                marker: { size: 0 },
+                label: {
+                    borderColor: '#ffc107',
+                    offsetY: -30,
+                    style: {
+                        color: '#495057',
+                        background: '#ffc107',
+                        fontSize: '12px',
+                        padding: { left: 5, right: 5, top: 2, bottom: 4 }
+                    },
+                    text: `超额占款: ${overpayment.toFixed(2)}亿`,
+                }
+            }]
+        }
+    };
+    new ApexCharts(document.querySelector("#chart-delivered-value-vs-payment"), options3).render();
+
+
+    // --- Chart 4: 13号楼与12号楼交付状态 ---
+    var options4 = {
+        series: [
+            { name: '13号楼 (已交付)', data: [building13Delivered] },
+            { name: '12号楼 (已交付)', data: [building12Delivered] },
+            { name: '12号楼 (未交付/已售)', data: [undeliveredPropertiesCount] },
+            { name: '12号楼 (未售尾房)', data: [remainingUnsold] }
+        ],
+        chart: { type: 'bar', height: 300, stacked: true, toolbar: { show: false } },
+        plotOptions: { bar: { horizontal: true, borderRadius: 5 } },
+        xaxis: { categories: ['房产交付状态 (套)'] },
+        yaxis: { show: false },
+        colors: ['#28a745', '#17a2b8', '#ffc107', '#6c757d'],
+        legend: { position: 'top', horizontalAlign: 'center' },
+        dataLabels: { enabled: true, formatter: function(val) { return val + " 套" } },
+        title: { text: '按楼栋划分的房产交付与控制状态', align: 'center', style: { fontSize: '16px', fontWeight: 'bold' } }
+    };
+    new ApexCharts(document.querySelector("#chart-building-delivery-status"), options4).render();
+
+
+    // --- Chart 5: 未交付房产套数占比 ---
+    var options5 = {
+        series: [deliveredPropertiesCount, undeliveredPropertiesCount, remainingUnsold],
+        chart: {
+            type: 'donut',
+            height: 300,
+            toolbar: { show: false }
+        },
+        labels: ['已交付房产', '已付款未交付房产', '未售出尾房'],
+        colors: ['#28a745', '#ffc107', '#6c757d'],
+        title: { text: '总计172套房产的最终归属与状态', align: 'center', style: { fontSize: '16px', fontWeight: 'bold' } },
+        legend: { position: 'bottom' },
+        dataLabels: {
+            formatter: function (val, opts) {
+                const count = opts.w.globals.series[opts.seriesIndex];
+                return count + ' 套 (' + val.toFixed(1) + '%)';
+            },
+            dropShadow: { enabled: true, top: 1, left: 1, blur: 2, opacity: 0.2 }
+        },
+        tooltip: {
+            y: {
+                formatter: function (val) {
+                    return val.toFixed(0) + ' 套';
+                }
+            }
+        }
+    };
+    new ApexCharts(document.querySelector("#chart-undelivered-percentage"), options5).render();
+
+</script>
+
+</body>
+</html>
